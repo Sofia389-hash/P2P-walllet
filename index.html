@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Pending</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f7faff;display:flex;justify-content:center;padding:20px 16px}
+  .wrap{width:100%;max-width:480px;text-align:center}
+
+  /* TOP CIRCLE - GREEN, SMALL GAP BACK TO HOW IT WAS */
+  .top-wrap{width:116px;height:116px;margin:0 auto;position:relative}
+  .top-wrap svg{width:116px;height:116px;transform:rotate(-45deg)}
+  .top-circle-bg{
+    position:absolute;top:8px;left:8px;right:8px;bottom:8px;
+    background:#0f172a;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+  }
+  .top-circle-bg b{font-size:30px;line-height:1}
+  .top-circle-bg b span{font-size:16px}
+  .top-circle-bg small{font-size:9px;letter-spacing:1px;margin-top:3px;opacity:.8}
+
+  /* LONG LINE - GREEN WITH BIG OBVIOUS GAP AT THE END */
+  .bar{height:12px;background:#e2e8f0;border-radius:99px;margin:16px 0 24px;overflow:hidden}
+  .bar div{width:88%;height:100%;background:#22C55E} /* <-- WAS 99%, NOW 88% so grey gap at right is obvious */
+
+  .red-x{width:80px;height:80px;margin:0 auto 14px;background:#FF0000;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:900;box-shadow:0 10px 22px rgba(255,0,0,.35)}
+  h1{font-size:34px;color:#0f172a;line-height:1.1}
+  .sub{color:#64748b;font-size:17px;margin:8px 0 18px}
+  .btn{width:100%;padding:15px;background:#FF0000;color:#fff;border:none;border-radius:9px;font-size:19px;font-weight:700;cursor:pointer}
+  .card{display:flex;gap:14px;text-align:left;padding:18px;border-radius:12px;margin-top:15px;align-items:flex-start}
+  .card.pink{background:#fff1f2}
+  .card.blue{background:#eff6ff}
+  .icon{width:56px;height:56px;min-width:56px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .pink .icon{background:#ffe4e6}
+  .blue .icon{background:#dbeafe}
+  .line{width:1px;align-self:stretch;background:#cbd5e1}
+  .card p{color:#1e293b;font-size:16px;line-height:1.5}
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="top-wrap">
+      <svg viewBox="0 0 116 116">
+        <circle cx="58" cy="58" r="52" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+        <!-- CIRCLE BACK TO SMALL GAP -->
+        <circle cx="58" cy="58" r="52" fill="none" stroke="#22C55E" stroke-width="8" stroke-linecap="round" stroke-dasharray="300 326.7"/>
+      </svg>
+      <div class="top-circle-bg"><b>99<span>%</span></b><small>COMPLETE</small></div>
+    </div>
+
+    <!-- LONG LINE WITH OBVIOUS GAP AT RIGHT -->
+    <div class="bar"><div></div></div>
+
+    <div class="red-x">✕</div>
+    <h1>Payment Pending!</h1>
+    <p class="sub">Transaction need additional payment</p>
+    <button class="btn">Change payment method</button>
+
+    <div class="card pink">
+      <div class="icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+          <path d="M2 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7z" fill="#FF0000"/>
+          <path d="M16 5l4 3v1H16V5z" fill="#B91C1C"/>
+          <circle cx="17" cy="13" r="2" fill="white"/>
+          <circle cx="17" cy="13" r="0.8" fill="#FF0000"/>
+        </svg>
+      </div>
+      <div class="line"></div>
+      <p>To accomplish the withdrawal additional fee is required to balance the <b>$1,250</b> withdraw fee its urgently needed to be completed.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5l8-3z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+          <path d="M8.5 12l2.5 2.5 4.5-4.5" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="line"></div>
+      <p>This verification fee is required because the wallet address receiving the transfer must be verified before the requested amount of <b>$700,900</b> can be released and processed successfully..</p>
+    </div>
+
+  </div>
+</body>
+</html>
